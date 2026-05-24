@@ -9,11 +9,26 @@ class Password
      **/
     protected $realm = null;
 
+    /**
+     * @brief digestCompat
+     **/
+    protected $digestCompat = false;
+
+    // {{{ constructor
+    /**
+     * constructor for password object
+     *
+     * @param   string  realm               realm for digest compatibility
+     * @param   bool    digestCompat        whether to use digest compatibility mode
+     *
+     * @return void
+     */
     public function __construct($realm, $digestCompat = false)
     {
         $this->realm = $realm;
         $this->digestCompat = $digestCompat;
     }
+    // }}}
 
     // {{{ hash()
     /**
@@ -74,6 +89,12 @@ class Password
     }
     // }}}
 
+    // {{{ getInfo()
+    /**
+     * @brief getInfo
+     * @param mixed $hash
+     * @return array info about the hash
+     **/
     public function getInfo($hash)
     {
         $info = password_get_info($hash);
@@ -87,12 +108,20 @@ class Password
 
         return $info;
     }
+    // }}}
 
-    public function generate($options = array())
+    // {{{ generate()
+    /**
+     * @brief generate
+     *
+     * @param mixed $options
+     * @return string random password
+     **/
+    public function generate($options = [])
     {
-        $options = array_merge(array(
+        $options = array_merge([
             'length' => 8,
-        ), $options);
+        ], $options);
 
         $chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         $count = mb_strlen($chars);
@@ -104,6 +133,7 @@ class Password
 
         return $result;
     }
+    // }}}
 }
 
 /* vim:set ft=php sw=4 sts=4 fdm=marker : */
