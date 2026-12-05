@@ -1,6 +1,6 @@
 <?php
 /**
- * @file    auth.php
+ * @file    Methods/HttpBasic.php
  *
  * User and Session Handling Library
  *

@@ -1,6 +1,6 @@
 <?php
 /**
- * @file    auth_http_digest.php
+ * @file    Methods/HttpDigest.php
  *
  * User and Session Handling Library
  *

@@ -1,6 +1,6 @@
 <?php
 /**
- * @file    auth.php
+ * @file    Auth.php
  *
  * User and Session Handling Library
  *

@@ -1,6 +1,6 @@
 <?php
 /**
- * @file    auth_http_cookie.php
+ * @file    Methods/HttpCookie.php
  *
  * User and Session Handling Library
  *
