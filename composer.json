@@ -15,17 +15,21 @@
         "depage/entity": "dev-master",
         "depage/session": "dev-master"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
     "suggest": {
         "depage/htmlform": "Needed when using the supplied forms"
     },
     "autoload": {
-        "psr-4": { "Depage\\Auth\\": "" }
+        "psr-4": {
+            "Depage\\Auth\\": ""
+        }
     },
     "support": {
         "email": "info@depage.net",
         "source": "https://github.com/depage/depage-auth",
         "issues": "https://github.com/depage/depage-auth/issues"
-
     },
     "time": "2014-10-16",
     "license": [
@@ -40,4 +44,3 @@
         }
     ]
 }
-
