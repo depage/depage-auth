@@ -1,19 +1,15 @@
 <doxygenlayout version="1.0">
   <!-- Navigation index tabs for HTML output -->
   <navindex>
-    <tab type="mainpage" visible="no" title="home"/>
+    <tab type="mainpage" visible="yes" title="Home"/>
 
-    <!--
-    <tab type="user" url="md__docs__introduction.html" title="Getting Started">
-        <tab type="user" url="md__docs__introduction.html" title="Introduction"/>
-        <tab type="user" url="md__docs__validation.html" title="Validation"/>
-    </tab>
-    -->
     <tab type="user" url="@ref Depage::Auth::Auth" title="Auth" >
         <tab type="user" url="@ref Depage::Auth::Methods::HttpCookie" title="Cookie" />
         <tab type="user" url="@ref Depage::Auth::Methods::HttpBasic" title="HTTP Basic" />
         <tab type="user" url="@ref Depage::Auth::Methods::HttpDigest" title="HTTP Digest" />
     </tab>
+    <tab type="user" url="@ref Depage::Auth::User" title="User" />
+    <tab type="user" url="@ref Depage::Auth::Password" title="Password" />
 
     <tab type="examples" visible="no" title="Examples" intro=""/>
 
@@ -33,6 +29,15 @@
     </tab>
     <tab type="pages" visible="no" title="" intro=""/>
     <tab type="modules" visible="no" title="" intro=""/>
+
+    <tab type="user" url="." title=""/>
+
+    <tab type="user" url="https://github.com/depage/depage-auth" title="GitHub"/>
+    <tab type="user" url="https://github.com/depage/depage-auth/issues" title="Issues"/>
+
+    <tab type="user" url="." title=""/>
+
+    <tab type="user" url="https://docs.depage.net" title="docs.depage.net"/>
   </navindex>
 
   <!-- Layout definition for a class page -->
