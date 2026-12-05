@@ -26,7 +26,7 @@ class HttpDigest extends HttpBasic
      *
      * @return      user                user object or false if no valid authorization
      */
-    public function enforce() {
+    public function enforce($testUserFunction = null) {
         // only enforce authentication if not authenticated before
         if (!$this->user) {
             $this->user = $this->authDigest();

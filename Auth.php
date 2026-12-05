@@ -37,6 +37,15 @@ abstract class Auth
 
     public $loginUrl = "login/";
     public $logoutUrl = "logout/";
+
+    /**
+     * logger, set when the Depage\Log\Log class is available. the class is
+     * optional, so the property stays null otherwise and the log calls are
+     * guarded with !empty($this->log)
+     *
+     * @var \Depage\Log\Log|null
+     **/
+    protected $log = null;
     // }}}
 
     // {{{ factory()
