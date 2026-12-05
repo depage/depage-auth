@@ -103,7 +103,7 @@ class HttpDigest extends HttpBasic
                     if (($uid = $this->isValidSid($this->sid)) !== false) {
                         if ($uid == "") {
                             $ipAddress = \Depage\Http\Request::getRequestIp();
-                            $this->log->log("'{$user->name}' has logged in from '{$ipAddress}'", "auth");
+                            $this->log("'{$user->name}' has logged in from '{$ipAddress}'", "auth");
                             $sid = $this->registerSession($user->id, $this->sid);
                         }
                         $this->startSession();

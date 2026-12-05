@@ -90,7 +90,7 @@ class HttpBasic extends HttpCookie
                     if (($uid = $this->isValidSid($_COOKIE[session_name()])) !== false) {
                         if ($uid == "") {
                             $ipAddress = \Depage\Http\Request::getRequestIp();
-                            $this->log->log("'{$user->name}' has logged in from '{$ipAddress}'", "auth");
+                            $this->log("'{$user->name}' has logged in from '{$ipAddress}'", "auth");
                             $sid = $this->registerSession($user->id, $_COOKIE[session_name()]);
                         }
                         $this->startSession();

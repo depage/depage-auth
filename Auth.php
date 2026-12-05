@@ -39,13 +39,27 @@ abstract class Auth
     public $logoutUrl = "logout/";
 
     /**
-     * logger, set when the Depage\Log\Log class is available. the class is
-     * optional, so the property stays null otherwise and the log calls are
-     * guarded with !empty($this->log)
+     * logger, resolved on first use by log(). the class is optional: when
+     * Depage\Log\Log is not available, log() does nothing.
      *
      * @var \Depage\Log\Log|null
      **/
     protected $log = null;
+
+    /**
+     * whether the logger has already been resolved
+     *
+     * @var bool
+     **/
+    protected $logResolved = false;
+
+    /**
+     * test hook: set by the test suite to inject a logger, so that logging can
+     * be verified without the depage bootstrap
+     *
+     * @var object|null
+     **/
+    public static $injectedLogger = null;
     // }}}
 
     // {{{ factory()
@@ -91,10 +105,70 @@ abstract class Auth
         $this->realm = $realm;
         $this->domain = $domain;
         $this->digestCompat = $digestCompat;
+    }
+    // }}}
+    // {{{ log()
+    /**
+     * writes a message to the depage log
+     *
+     * the logger is used automatically when Depage\Log\Log is available, which
+     * is the case inside depage-cms. when the class is not available, or when
+     * it cannot be constructed because the depage bootstrap did not run, the
+     * message is dropped instead of raising an error: logging must never
+     * break authentication.
+     *
+     * @public
+     *
+     * @param   mixed  $message  message, or an object to log
+     * @param   string $type     log level, e.g. "debug", "info", "warning"
+     *
+     * @return  void
+     */
+    protected function log($message, $type = "debug") {
+        $log = $this->getLogger();
 
-        if (class_exists("\\Depage\\Log\\Log")) {
-            $this->log = new \Depage\Log\Log();
+        if ($log !== null) {
+            $log->log($message, $type);
         }
+    }
+    // }}}
+    // {{{ getLogger()
+    /**
+     * resolves the logger once and caches the result
+     *
+     * Depage\Log\Log is constructed lazily, because it reads constants from
+     * the depage bootstrap that are not necessarily defined when this library
+     * is used standalone, and it needs Depage\Config\Config which is not a
+     * dependency of this package. a failed construction is cached as well, so
+     * a logger that cannot be used is not retried on every call.
+     *
+     * @protected
+     *
+     * @return  \Depage\Log\Log|null
+     */
+    protected function getLogger() {
+        if (self::$injectedLogger !== null) {
+            return self::$injectedLogger;
+        }
+
+        if ($this->logResolved) {
+            return $this->log;
+        }
+
+        $this->logResolved = true;
+
+        if (!class_exists('\Depage\Log\Log')) {
+            return null;
+        }
+
+        try {
+            $this->log = new \Depage\Log\Log();
+        } catch (\Throwable $e) {
+            // the logger needs the depage bootstrap, which is not running
+            $this->log = null;
+        }
+
+        return $this->log;
     }
     // }}}
     // {{{ enforce()
@@ -376,9 +450,7 @@ abstract class Auth
         $user = User::loadBySid($this->pdo, $sid);
         if ($user) {
             $user->onLogout($sid);
-            if (!empty($this->log)) {
-                $this->log->log("'{$user->name}' has logged out with $sid", "auth");
-            }
+            $this->log("'{$user->name}' has logged out with $sid", "auth");
         }
 
         // delete session data for sid

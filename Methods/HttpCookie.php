@@ -216,9 +216,7 @@ class HttpCookie extends Auth
                 return $user;
             } else {
                 $this->justLoggedOut = true;
-                if (!empty($this->log)) {
-                    $this->log->log("http_auth_cookie: invalid session ID");
-                }
+                $this->log("http_auth_cookie: invalid session ID");
             }
         }
 
