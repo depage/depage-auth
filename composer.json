@@ -17,10 +17,10 @@
     "require": {
         "ext-mbstring": "*",
         "php": ">=8.3",
-        "depage/db": "dev-master",
-        "depage/http": "dev-master",
-        "depage/entity": "dev-master",
-        "depage/session": "dev-master"
+        "depage/db": "dev-main",
+        "depage/http": "dev-main",
+        "depage/entity": "dev-main",
+        "depage/session": "dev-main"
     },
     "require-dev": {
         "php-cs-fixer/shim": "^3.86",
