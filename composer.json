@@ -1,7 +1,6 @@
 {
     "name": "depage/auth",
     "description": "depage-auth.",
-    "version": "1.5.0-beta.1",
     "type": "library",
     "keywords": [
         "auth",
@@ -17,10 +16,10 @@
     "require": {
         "ext-mbstring": "*",
         "php": ">=8.3",
-        "depage/db": "dev-main",
-        "depage/http": "dev-main",
-        "depage/entity": "dev-main",
-        "depage/session": "dev-main"
+        "depage/db": "^2.0",
+        "depage/http": "^1.0",
+        "depage/entity": "^1.0",
+        "depage/session": "^1.0"
     },
     "require-dev": {
         "php-cs-fixer/shim": "^3.86",
