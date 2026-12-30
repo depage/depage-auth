@@ -66,17 +66,39 @@ class HttpCookie extends Auth
         } else {
             $this->cookieSecure = false;
         }
+        $this->applyCookieParams();
+        session_name($this->cookieName);
+    }
+    /* }}} */
+
+    // {{{ applyCookieParams()
+    /**
+     * applies the current cookie properties to the php session cookie
+     * parameters
+     *
+     * they have to be applied again on every request, not only in the
+     * constructor: php re-emits the session cookie on session_start(),
+     * also when it resumes an existing session, with the parameters
+     * set via session_set_cookie_params(). the properties are public
+     * and change after the factory — the cms sets the session lifetime
+     * and the samesite attribute — without re-applying, every request
+     * would reset the cookie to the values the constructor saw.
+     *
+     * @return void
+     **/
+    protected function applyCookieParams() {
         session_set_cookie_params([
             'lifetime' => $this->sessionLifetime,
             'path' => $this->cookiePath,
-            'domain' => "." . $this->cookieDomain,
+            // the leading dot is idempotent: startSession() adds it
+            // itself for includeSubdomains
+            'domain' => "." . ltrim((string) $this->cookieDomain, "."),
             'secure' => $this->cookieSecure,
             'httponly' => $this->cookieHttponly,
             'samesite' => $this->cookieSameSite,
         ]);
-        session_name($this->cookieName);
     }
-    /* }}} */
+    // }}}
 
     /* {{{ enforce */
     public function enforce($testUserFunction = null) {
@@ -236,6 +258,12 @@ class HttpCookie extends Auth
         }
 
         if (!is_callable("session_status") || session_status() !== \PHP_SESSION_ACTIVE) {
+            // the properties may have changed since the constructor —
+            // session_start() re-emits the cookie with the module
+            // parameters, so they have to reflect the current ones
+            // (see applyCookieParams())
+            $this->applyCookieParams();
+
             session_id($sid);
             session_start();
         }
